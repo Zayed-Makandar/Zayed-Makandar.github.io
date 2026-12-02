@@ -1,0 +1,62 @@
+{
+  "_readme": "The Computer Vision Engineer page. Everything not set here comes from ../content.json. Text and lists replace the original; projectOrder lists project titles to show first. 'meta' is the tab title and link preview: after changing it, run  python tools/build_variants.py  to regenerate index.html.",
+
+  "meta": {
+    "title": "Zayed Makandar · Computer Vision Engineer in Hubli, India",
+    "description": "Zayed Makandar is a computer vision engineer in Hubli, Karnataka, India, building real-time video analysis and document vision systems for edge hardware. Projects, resume and contact."
+  },
+
+  "resume": "resumes/Zayed_Makandar_Computer_Vision_Engineer.pdf",
+
+  "hero": {
+    "status": "Open to Computer Vision Engineer roles",
+    "tagline": "Computer Vision Engineer.\nI build real-time vision systems that run fast on edge hardware."
+  },
+
+  "about": {
+    "lines": [
+      "I'm a computer vision engineer based in Hubli, Karnataka, India.",
+      "I build systems that understand what a camera sees: faces and vital signs from a live webcam, and scanned documents turned into clean, structured data with vision-language models.",
+      "Then I make them run where they're needed: INT8 ONNX on a laptop CPU, OpenVINO on a GPU-less server, vLLM on one shared GPU.",
+      "When a model fails on real images, I dig in: find out why, test the options, and keep what the benchmarks prove.",
+      "I also designed and taught a deep learning and computer vision curriculum for trainers and students."
+    ]
+  },
+
+  "roles": {
+    "items": [
+      "Computer Vision Engineer",
+      "Edge AI Engineer",
+      "Deep Learning Engineer",
+      "AI/ML Engineer",
+      "Python AI Developer"
+    ]
+  },
+
+  "skills": {
+    "groups": [
+      {
+        "title": "Computer Vision",
+        "items": ["OpenCV", "Object Detection (YOLO)", "Multi-Object Tracking (ByteTrack)", "Kalman Filter", "Optical Flow", "Feature Matching", "Image Registration", "MediaPipe", "InsightFace", "OCR"]
+      },
+      {
+        "title": "Camera & Imaging",
+        "items": ["Camera Calibration", "Distortion Correction", "Thermal Imaging", "GStreamer", "V4L2"]
+      },
+      {
+        "title": "Deep Learning",
+        "items": ["PyTorch", "CNNs", "Vision Transformers", "Vision-Language Models", "Annotation & Augmentation", "Model Evaluation (mAP)"]
+      },
+      {
+        "title": "Edge AI",
+        "items": ["TensorRT", "ONNX Runtime", "OpenVINO", "Quantisation (INT8 / INT4)", "CUDA", "NVIDIA Jetson"]
+      },
+      {
+        "title": "Languages & Tools",
+        "items": ["Python", "C++", "Bash", "Linux", "Git", "Docker", "FastAPI"]
+      }
+    ]
+  },
+
+  "projectOrder": ["Edge-AI Health Monitor", "QuoteVision", "DocIntel", "AIURVA", "VoiceDesk", "AIOS", "VoxServe"]
+}

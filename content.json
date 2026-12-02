@@ -1,7 +1,9 @@
 {
-  "_readme": "All the words on the site live here. Wrap words in *asterisks* to colour them with the accent, and use \\n for a line break. The page <title> and link-preview tags are in index.html (link previews can't read this file).",
+  "_readme": "All the words on the site live here. Wrap words in *asterisks* to colour them with the accent, and use \\n for a line break. A link whose url is \"@resume\" points at the \"resume\" file below. The page <title> and link-preview tags are in index.html (link previews can't read this file). The role pages (aiml/, genai/, vision/) start from this file and override parts of it with their own variant.json.",
 
   "name": "Zayed Makandar",
+
+  "resume": "resumes/Zayed_Makandar_AIML_Engineer.pdf",
 
   "hero": {
     "status": "Open to AI/ML roles",
@@ -10,7 +12,7 @@
     "photo": "assets/zayed.jpg",
     "buttons": [
       { "label": "View projects ↓", "url": "#projects" },
-      { "label": "Resume ↗", "url": "resume.pdf" }
+      { "label": "Resume ↗", "url": "@resume" }
     ]
   },
 
@@ -28,7 +30,7 @@
   "work": {
     "label": "Work",
     "items": [
-      { "role": "AI/ML Engineer", "company": "Abhyudyaya Techno Solutions", "dates": "Jun 2026 – Nov 2026" }
+      { "role": "AI/ML Engineer", "company": "Abhyudyaya Techno Solutions", "dates": "Jun 2025 – Nov 2026" }
     ]
   },
 
@@ -192,11 +194,9 @@
     "heading": "Got a model that needs to run somewhere *real*?",
     "email": "zayedmakandar03@gmail.com",
     "links": [
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/zayed-makandar-642536422/" },
-      { "label": "Resume", "url": "resume.pdf" },
-      { "label": "GitHub", "url": "https://github.com/Zayed-Makandar", "handle": "@Zayed-Makandar" },
-      { "label": "Instagram", "url": "https://www.instagram.com/zayedmakandar03/", "handle": "@zayedmakandar03" }
-
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/zayed-makandar/" },
+      { "label": "Resume", "url": "@resume" },
+      { "label": "GitHub", "url": "https://github.com/Zayed-Makandar", "handle": "@Zayed-Makandar" }
     ]
   },
 

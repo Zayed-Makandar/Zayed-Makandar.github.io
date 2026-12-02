@@ -1,0 +1,63 @@
+{
+  "_readme": "The AI/ML Engineer page. Everything not set here comes from ../content.json. Text and lists replace the original; projectOrder lists project titles to show first. 'meta' is the tab title and link preview: after changing it, run  python tools/build_variants.py  to regenerate index.html.",
+
+  "meta": {
+    "title": "Zayed Makandar · AI/ML Engineer in Hubli, India",
+    "description": "Zayed Makandar is an AI/ML engineer in Hubli, Karnataka, India, building and deploying deep learning, computer vision and LLM systems. Projects, resume and contact."
+  },
+
+  "resume": "resumes/Zayed_Makandar_AIML_Engineer.pdf",
+
+  "hero": {
+    "status": "Open to AI/ML Engineer roles",
+    "tagline": "AI/ML Engineer.\nI build deep learning, vision and LLM systems that run fast on real hardware."
+  },
+
+  "about": {
+    "lines": [
+      "I'm an AI/ML engineer based in Hubli, Karnataka, India.",
+      "I take models from PyTorch to production: design the architecture, find out why it fails on real data, then quantise it and serve it on the hardware people actually have.",
+      "Ten INT8 models in 601 KB on a laptop CPU. A vision-language model on a GPU-less server. One GPU shared by two large models.",
+      "When a system isn't fast or accurate enough, I dig in: read the research, test the options, and keep what the benchmarks prove.",
+      "I also designed and taught an AI/ML curriculum, from classical ML to transformers, for trainers and students."
+    ]
+  },
+
+  "roles": {
+    "items": [
+      "AI/ML Engineer",
+      "Machine Learning Engineer",
+      "Deep Learning Engineer",
+      "Computer Vision Engineer",
+      "GenAI / LLM Engineer",
+      "Edge AI Engineer"
+    ]
+  },
+
+  "skills": {
+    "groups": [
+      {
+        "title": "Languages & Tools",
+        "items": ["Python", "C++", "SQL", "Bash", "Linux", "Git", "Docker", "FastAPI", "PostgreSQL"]
+      },
+      {
+        "title": "Machine Learning",
+        "items": ["scikit-learn", "NumPy", "Pandas", "Feature Engineering", "Model Evaluation"]
+      },
+      {
+        "title": "Deep Learning",
+        "items": ["PyTorch", "CNNs", "LSTMs", "Transformers", "Attention", "Hugging Face"]
+      },
+      {
+        "title": "Vision & GenAI",
+        "items": ["OpenCV", "MediaPipe", "Object Detection (YOLO)", "Vision-Language Models", "LLMs", "RAG", "LangChain"]
+      },
+      {
+        "title": "Deployment & MLOps",
+        "items": ["ONNX Runtime", "OpenVINO", "vLLM", "llama.cpp", "Quantisation (INT8 / INT4)", "MLflow", "CI/CD (GitHub Actions)"]
+      }
+    ]
+  },
+
+  "projectOrder": ["Edge-AI Health Monitor", "DocIntel", "QuoteVision", "VoiceDesk", "AIOS", "VoxServe", "AIURVA"]
+}

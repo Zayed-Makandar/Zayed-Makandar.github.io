@@ -14,8 +14,17 @@ Open the folder in VS Code, right-click `index.html` → **Open with Live Server
 | Browser tab title, link previews | `<title>` and `<meta>` tags at the top of `index.html` |
 | Colours | the three variables at the top of `css/style.css` |
 | Project images | files in `assets/projects/` (or point `image` in `content.json` at new ones) |
-| Resume | replace `resume.pdf` |
+| Resumes | the PDFs in `resumes/` (`content.json` → `resume` picks the main page's; keep `resume.pdf` as a copy so old links work) |
+| Role pages | `aiml/`, `genai/`, `vision/` (see below) |
 | Photo captions and order | `photos.json` |
+
+## Role pages
+
+`zayedmakandar.com/aiml`, `/genai` and `/vision` are the same page tuned for one role each. Each folder's `variant.json` holds only what differs: the tagline, about lines, skills, role list, project order and resume. Everything else (work, projects, contact, gallery) comes from the main `content.json`, so edit those once.
+
+After changing `index.html`, or a variant's `meta` or tagline, run `python tools/build_variants.py` to regenerate the role pages' `index.html` files. Don't edit those by hand.
+
+The role pages are marked `noindex`, so search engines keep showing the main page for your name, and they stay out of `sitemap.xml`.
 
 ## Adding photos
 
@@ -36,6 +45,9 @@ photos.json         gallery captions (generated, then hand-edited)
 css/style.css       styles; palette at the top
 js/main.js          rendering, animation, gallery
 tools/optimize_photos.py
+tools/build_variants.py
+aiml/ genai/ vision/   role pages: variant.json + generated index.html
+resumes/            role resumes (PDF)
 assets/             images (zayed.jpg, projects/, gallery/) and fonts/ (self-hosted, SIL OFL)
 resume.pdf
 ```

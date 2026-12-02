@@ -1,0 +1,62 @@
+{
+  "_readme": "The GenAI / LLM Engineer page. Everything not set here comes from ../content.json. Text and lists replace the original; projectOrder lists project titles to show first. 'meta' is the tab title and link preview: after changing it, run  python tools/build_variants.py  to regenerate index.html.",
+
+  "meta": {
+    "title": "Zayed Makandar · GenAI / LLM Engineer in Hubli, India",
+    "description": "Zayed Makandar is a GenAI / LLM engineer in Hubli, Karnataka, India, building self-hosted LLM, RAG and voice-agent systems. Projects, resume and contact."
+  },
+
+  "resume": "resumes/Zayed_Makandar_GenAI_Engineer.pdf",
+
+  "hero": {
+    "status": "Open to GenAI / LLM Engineer roles",
+    "tagline": "GenAI / LLM Engineer.\nI build self-hosted LLM, RAG and voice-agent systems that hold up in the real world."
+  },
+
+  "about": {
+    "lines": [
+      "I'm a GenAI / LLM engineer based in Hubli, Karnataka, India.",
+      "I build self-hosted LLM applications: RAG assistants, real-time voice agents that switch between 11 Indian languages, and vision-LLM pipelines that turn documents into structured data.",
+      "Then I make them fast and dependable: vLLM, llama.cpp and quantisation for serving, and deterministic checks around everything a model outputs.",
+      "A 10-page document in 13.3 s instead of 95. A voice kiosk that keeps working in a noisy lobby.",
+      "When a model isn't fast or reliable enough, I dig in: read the research, test the options, and keep what the benchmarks prove."
+    ]
+  },
+
+  "roles": {
+    "items": [
+      "GenAI / LLM Engineer",
+      "AI Agent Engineer",
+      "Generative AI Developer",
+      "AI/ML Engineer",
+      "Python AI Developer"
+    ]
+  },
+
+  "skills": {
+    "groups": [
+      {
+        "title": "LLMs & RAG",
+        "items": ["LLMs", "Retrieval-Augmented Generation (RAG)", "Embeddings", "Vector DBs (ChromaDB, FAISS)", "Prompt Engineering", "Fine-Tuning (LoRA / QLoRA)"]
+      },
+      {
+        "title": "Agents & Evaluation",
+        "items": ["AI Agents", "Tool / Function Calling", "LangChain", "LangGraph", "Model Context Protocol (MCP)", "Multi-Agent Systems", "LLM Evaluation (RAGAS)"]
+      },
+      {
+        "title": "LLM Serving",
+        "items": ["vLLM", "llama.cpp", "Ollama", "Hugging Face", "OpenVINO", "Quantisation (INT8 / INT4)", "CUDA"]
+      },
+      {
+        "title": "Speech & Multimodal",
+        "items": ["faster-whisper", "Text-to-Speech", "Pipecat", "WebRTC", "Vision-Language Models", "OCR"]
+      },
+      {
+        "title": "Languages & Tools",
+        "items": ["Python", "SQL", "Bash", "Linux", "Git", "Docker", "FastAPI", "PostgreSQL"]
+      }
+    ]
+  },
+
+  "projectOrder": ["AIOS", "VoiceDesk", "DocIntel", "QuoteVision", "VoxServe", "AIURVA", "Edge-AI Health Monitor"]
+}

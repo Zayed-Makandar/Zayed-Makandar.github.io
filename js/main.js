@@ -10,7 +10,11 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motion = !reduceMotion && 'gsap' in window && 'ScrollTrigger' in window;
 
-  const PHOTO_DIR = 'assets/gallery';
+  // Role pages (aiml/, genai/, vision/) live one folder down: they set data-base="../" so the
+  // shared files resolve from the site root, and data-variant to load their own variant.json.
+  const BASE = root.dataset.base || '';
+  const VARIANT = root.dataset.variant || '';
+  const PHOTO_DIR = `${BASE}assets/gallery`;
   const MARQUEE_SPEED = 90; // px per second when the page is still
 
   let content = {};
@@ -26,6 +30,11 @@
   ));
   // *words* get the accent colour, \n becomes a line break
   const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+  // "@resume" means this page's resume; other site-relative paths get the role-page prefix.
+  const url = (u) => {
+    const resolved = u === '@resume' ? content.resume : u;
+    return /^([a-z]+:|\/|#)/i.test(resolved || '') ? resolved : BASE + (resolved || '');
+  };
 
   const STAR = '<svg class="marquee__sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
 
@@ -62,11 +71,12 @@
   async function start() {
     let photos = [];
     try {
-      const [c, p] = await Promise.all([
-        loadJSON('content.json'),
-        loadJSON('photos.json').catch(() => null),
+      const [c, v, p] = await Promise.all([
+        loadJSON(`${BASE}content.json`),
+        VARIANT ? loadJSON('variant.json') : null,
+        loadJSON(`${BASE}photos.json`).catch(() => null),
       ]);
-      content = c;
+      content = v ? applyVariant(c, v) : c;
       photos = normalisePhotos(p);
     } catch (err) {
       console.error(err);
@@ -101,6 +111,28 @@
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
       return res.json();
     });
+  }
+
+  // Objects merge key by key; anything else (text, lists) in the variant replaces the original.
+  // "projectOrder" lists project titles to show first; the rest keep their original order.
+  function applyVariant(base, variant) {
+    const merge = (a, b) => {
+      if (!b || typeof b !== 'object' || Array.isArray(b) || !a || typeof a !== 'object' || Array.isArray(a)) return b;
+      const out = { ...a };
+      Object.keys(b).forEach((k) => { out[k] = merge(a[k], b[k]); });
+      return out;
+    };
+    const { projectOrder = [], meta, ...overrides } = variant;
+    const merged = merge(base, overrides);
+    const items = merged.projects?.items;
+    if (items && projectOrder.length) {
+      const rank = (p) => {
+        const i = projectOrder.indexOf(p.title);
+        return i === -1 ? projectOrder.length : i;
+      };
+      merged.projects = { ...merged.projects, items: [...items].sort((a, b) => rank(a) - rank(b)) };
+    }
+    return merged;
   }
 
   function normalisePhotos(data) {
@@ -178,7 +210,7 @@
 
     slot('contact-links').innerHTML = (content.contact?.links || [])
       .filter((link) => link.url)
-      .map((link) => `<li><a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a></li>`)
+      .map((link) => `<li><a href="${esc(url(link.url))}" target="_blank" rel="noopener">${esc(link.label)} ↗</a></li>`)
       .join('');
 
     renderFooter();
@@ -199,14 +231,14 @@
     if (hero.photo) {
       const sticker = slot('sticker');
       sticker.hidden = false;
-      sticker.innerHTML = `<span class="sticker__face"><img src="${esc(hero.photo)}" alt="${esc(content.name)}" width="200" height="200" decoding="async">${hero.badge ? photoBadge(hero.badge) : ''}</span>${BURST}${HAND}`;
+      sticker.innerHTML = `<span class="sticker__face"><img src="${esc(url(hero.photo))}" alt="${esc(content.name)}" width="200" height="200" decoding="async">${hero.badge ? photoBadge(hero.badge) : ''}</span>${BURST}${HAND}`;
     }
 
     slot('hero-buttons').innerHTML = (hero.buttons || [])
       .filter((button) => button.url)
       .map((button, i) => {
         const external = !button.url.startsWith('#');
-        return `<a class="btn${i === 0 ? ' btn--primary' : ''}" href="${esc(button.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(button.label)}</a>`;
+        return `<a class="btn${i === 0 ? ' btn--primary' : ''}" href="${esc(url(button.url))}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(button.label)}</a>`;
       })
       .join('');
   }
@@ -229,7 +261,7 @@
     slot('footer-links').innerHTML = links.map((link) => {
       const external = !link.url.startsWith('mailto:');
       const handle = link.handle ? `<small class="footer__handle">${esc(link.handle)}</small>` : '';
-      return `<li><a href="${esc(link.url)}"${external ? ' target="_blank" rel="noopener me"' : ''}>${esc(link.label)}${external ? ' ↗' : ''}${handle}</a></li>`;
+      return `<li><a href="${esc(url(link.url))}"${external ? ' target="_blank" rel="noopener me"' : ''}>${esc(link.label)}${external ? ' ↗' : ''}${handle}</a></li>`;
     }).join('');
 
     slot('copyright').textContent = String(footer.copyright || '').replace('{year}', new Date().getFullYear());
@@ -261,10 +293,10 @@
     const tags = (project.tags || []).map((t) => `<li>${esc(t)}</li>`).join('');
     const links = (project.links || [])
       .filter((link) => link.url)
-      .map((link) => `<a href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`)
+      .map((link) => `<a href="${esc(url(link.url))}" target="_blank" rel="noopener">${esc(link.label)} ↗</a>`)
       .join('');
     const image = project.image
-      ? `<figure class="project__media"><img src="${esc(project.image)}" alt="${esc(project.imageAlt || '')}" width="1600" height="1000" loading="lazy" decoding="async"></figure>`
+      ? `<figure class="project__media"><img src="${esc(url(project.image))}" alt="${esc(project.imageAlt || '')}" width="1600" height="1000" loading="lazy" decoding="async"></figure>`
       : '';
 
     return `
